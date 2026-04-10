@@ -70,7 +70,7 @@ impl<W: Write> Write for RawTerminal<W> {
     }
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, target_os = "twizzler"))]
 mod unix_impl {
     use super::*;
     use std::os::unix::io::{AsRawFd, RawFd};
