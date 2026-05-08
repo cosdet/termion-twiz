@@ -73,7 +73,7 @@ impl<W: Write> Write for RawTerminal<W> {
 #[cfg(any(unix, target_os = "twizzler"))]
 mod unix_impl {
     use super::*;
-    use std::os::unix::io::{AsRawFd, RawFd};
+    use std::os::fd::{AsRawFd, RawFd};
 
     impl<W: Write + AsRawFd> AsRawFd for RawTerminal<W> {
         fn as_raw_fd(&self) -> RawFd {

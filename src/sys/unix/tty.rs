@@ -1,5 +1,5 @@
 use std::{fs, io};
-use std::os::unix::io::AsRawFd;
+use std::os::fd::AsRawFd;
 
 use super::libc;
 
