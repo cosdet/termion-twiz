@@ -99,14 +99,11 @@ pub trait IntoRawMode: Write + Sized {
 
 impl<W: Write> IntoRawMode for W {
     fn into_raw_mode(self) -> io::Result<RawTerminal<W>> {
-        println!("Termion: Time to get_terminal_attr");
         let mut ios = get_terminal_attr()?;
         let prev_ios = ios;
 
-        println!("Termion: Time to raw_terminal_attr");
         raw_terminal_attr(&mut ios);
 
-        println!("Termion: Time to set_terminal_attr");
         set_terminal_attr(&ios)?;
 
         Ok(RawTerminal {
